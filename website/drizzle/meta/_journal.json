@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798036662964,
+      "tag": "0000_clumsy_la_nuit",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798039281261,
+      "tag": "0001_sharp_tyger_tiger",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798385892934,
+      "tag": "0002_round_speedball",
+      "breakpoints": true
+    }
+  ]
+}

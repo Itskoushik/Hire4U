@@ -1,0 +1,6 @@
+export const seed=[
+['Stripe','stripe.com','Financial infrastructure','stripe.com/newsroom/information',{Headquarters:'San Francisco and Dublin','Products & services':'Online payments and financial infrastructure for businesses.'}],
+['Figma','figma.com','Design software','investor.figma.com/overview/',{Founded:'2012','Products & services':'A shared canvas for designing and developing digital products.'}],
+['Notion','notion.com','Productivity software','www.notion.com/about',{Presence:'San Francisco and international offices'}],
+['Linear','linear.app','Project management','linear.app/about',{Founded:'2019','Products & services':'Planning and product development software',Customers:'OpenAI, Coinbase, Ramp'}]
+].map(([name,domain,Sector,src,data])=>({name,domain,id:name,roles:[],date:'2026-12-23',facts:[{...(name==='Notion'?{}:{Sector}),...data},...name==='Notion'?[{Sector,'Products & services':'Workspaces for tasks, projects and published pages.'}]:[],...name==='Linear'?['Karri Saarinen','Jori Lallo','Tuomas Artman'].map((Name,i)=>({Name,'Current role':['CEO','CPO','CTO'][i]})):[]].map((x,i)=>({...x,id:name+i,Source:'https://'+(name==='Notion'&&i?'www.notion.com/product/notion':src),Checked:'2026-12-23'}))}))

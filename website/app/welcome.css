@@ -1,0 +1,27 @@
+.h4entry{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:4vw;background:radial-gradient(ellipse at top left,#e1e8ff,transparent 55%),#f6f8ff;color:#152846}
+.h4shell{width:min(1040px,100%);display:grid;grid-template-columns:1.22fr 1fr;align-items:stretch;background:white;border-radius:28px;overflow:hidden;box-shadow:0 24px 85px #25327718;border:1px solid #e2e8f5}
+.h4copy{padding:clamp(28px,4vw,64px);align-self:center}
+.h4copy h1{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-1.5px;margin:38px 0 8px;line-height:1.12}
+.h4copy p,.h4id{font-size:15px;line-height:1.65;color:#516281;margin:10px 0 20px;overflow-wrap:anywhere}
+.h4id{font-weight:600;color:#263b72}
+.h4copy button,.h4copy .h4primary{border:none;background:#334dd7;border-radius:13px;color:white;font-weight:600;display:block;width:100%;text-align:center;padding:16px;margin:12px 0;cursor:pointer}
+.h4copy button:hover{background:#223bb8}
+.h4copy a,.h4copy summary{color:#3249b7;cursor:pointer;font-size:14px;font-weight:550}
+.h4copy details{margin-top:24px;border-top:1px solid #e2e8f4;padding-top:16px}
+.h4scene{align-self:stretch;display:grid;place-items:center;position:relative;background:#e6eaff;overflow:hidden}
+.h4scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;position:absolute}
+.h4typing,.h4work{position:absolute;display:flex;gap:6px;background:#fff;box-shadow:0 8px 30px #24326a22;border-radius:20px 20px 20px 4px;padding:16px;right:9%;top:10%}
+.h4typing i{width:8px;height:8px;background:#3853d6;border-radius:50%;animation:h4type 1.5s infinite}
+.h4typing i:nth-child(2){animation-delay:.12s}.h4typing i:nth-child(3){animation-delay:.24s}
+.h4work{left:8%;right:auto;top:auto;bottom:10%;border-radius:14px;flex-direction:column;width:24%}
+.h4work i{height:5px;border-radius:4px;background:#4963da;transform-origin:left;animation:h4line 3s infinite}
+.h4work i:nth-child(2){background:#17ad91;width:75%;animation-delay:.25s}.h4work i:last-child{width:52%;animation-delay:.5s}
+.h4scene:is(:hover,:focus) .h4typing i{animation-duration:.38s}
+.h4scene:is(:hover,:focus) .h4work i{animation-duration:.8s}
+@keyframes h4type{0%,55%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes h4line{0%,100%{transform:scaleX(.12)}55%,88%{transform:scaleX(1)}}
+@media(max-width:760px){.h4shell{grid-template-columns:1fr}.h4scene{aspect-ratio:1.6}.h4copy h1{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.h4scene i{animation:none!important}}
+.h4scene{background:#f1e8fc}.h4scene .activeScene{opacity:0;max-width:440px;pointer-events:none}
+.h4scene img{object-fit:contain}
+@media(prefers-reduced-motion:no-preference){.h4scene:is(:hover,:focus) .idleScene{opacity:0}.h4scene:is(:hover,:focus) .activeScene{opacity:1}}

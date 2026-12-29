@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Hire4U \u2022 Profile review",
+  "version": "2.6.12",
+  "minimum_chrome_version": "116",
+  "description": "Review professional evidence alongside a LinkedIn profile using your locked Hire4U roles. Export reviewed rows on demand.",
+  "icons": {
+    "96": "icon.png"
+  },
+  "action": {
+    "default_title": "Hire4U \u00b7 Open a LinkedIn profile",
+    "default_icon": "icon.png"
+  },
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://hire4u-research-studio.sunnydumpling2.chatgpt.site/*",
+    "https://en.wikipedia.org/*",
+    "https://www.wikidata.org/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hire4u-research-studio.sunnydumpling2.chatgpt.site/*"
+      ],
+      "js": [
+        "workspace.js"
+      ]
+    }
+  ]
+}

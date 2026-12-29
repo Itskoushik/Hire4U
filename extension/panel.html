@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hire4U · Profile review</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<div id="welcome">
+<img class="identity" src="logo.webp" alt="Hire4U">
+<div class="desk" tabindex="0"><img class="activeScene" src="typing.gif" loading="eager" fetchpriority="high" alt=""><img class="idleScene" src="desk.png" alt="Recruiters working together"><div class="typing"><i></i><i></i><i></i></div></div>
+<h1>Welcome to Hire4U</h1>
+<p>Sign in to your invited workspace. Your reviews and decisions sync to your account.</p>
+<button type="button" class="primary" id="enter">Connect signed-in account</button>
+<a class="accountLink" target="_blank" rel="noreferrer" href="https://hire4u-research-studio.sunnydumpling2.chatgpt.site/signin-with-chatgpt?return_to=%2F">Sign in or sign up with ChatGPT</a>
+<p>For Google, choose <b>Continue with Google</b> during sign-in. Keep Hire4U open, then return here and connect.</p>
+<details><summary>Forgot password?</summary><p>Enter your email on the <a href="https://chatgpt.com/auth/login" target="_blank" rel="noreferrer">ChatGPT login page</a> and choose Forgot password. Check that inbox. For Google accounts, use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noreferrer">Google recovery</a>. Return here after signing in.</p></details>
+<p id="authMsg" role="status"></p>
+</div>
+<div id="app" hidden>
+<header><img src="logo.webp" alt="Hire4U"><span>Profile matching</span><details hidden id="pinBar"><summary id="pinText"></summary><dl id="fullLock"></dl><button type="button" id="pinEdit">Unlock</button></details></header>
+<dialog id="excelDesk" aria-labelledby="deskTitle"><div class="deskTop"><strong id="deskTitle">My Excel files</strong><button id="deskClose" type="button">Close</button></div><div id="deskContent"></div><p id="deskStatus" role="status"></p></dialog>
+<main>
+<div id="notice" role="status"></div>
+<div id="empty" hidden><h2>Connect your workspace</h2><p>Load company context and current locked roles from your signed-in Hire4U account. The extension keeps a read-only copy for this Chrome session. Reviews, including visible contacts and notes, are saved to your account.</p></div>
+<div id="connection" hidden>
+<button class="primary" id="sync">Load saved roles</button>
+<div class="actions"><a href="https://hire4u-research-studio.sunnydumpling2.chatgpt.site/" target="_blank" rel="noreferrer">Open Hire4U ↗</a><button id="disconnect" hidden>Disconnect roles</button></div>
+</div>
+<div id="excelBar"><button type="button" id="myExcel">View Excels</button></div>
+<details id="books"><summary>Manage Excel files · <span id="count">0</span></summary>
+<p>Saved to your Hire4U account. Import a trusted .xlsx with the current or original 10-column layout to work on an account copy. Only candidate values are copied. Formatting, formulas and other sheets are excluded.</p>
+<label>Workbook name<input id="bookName" maxlength="80" placeholder="e.g. Pune engineering"></label>
+<div class="pair"><button id="create">Create</button><button id="import">Import .xlsx</button></div>
+<input id="file" type="file" accept=".xlsx" hidden>
+<p role="status" id="bookMsg"></p><div id="files"></div></details>
+<form autocomplete="off" id="review" hidden>
+<details id="requirements" open><summary>01 &nbsp; Select requirements<span id="selectedRole"></span></summary>
+<div id="lockSummary" hidden></div><div id="selectors"><label>Company<select id="company" required></select></label>
+<label>Role<select id="role" required></select></label>
+<label>Excel file<select id="destination"></select></label><label>Excluded Companies (Optional)<textarea id="exclusions" rows="2" placeholder="JP Morgan, Tech Mahindra"></textarea></label><small>Separate companies with commas or new lines. For custom aliases use Name = Alias.</small><p id="bookHint"></p><button type="button" id="pin" hidden>Make default for this role</button></div><div class="lockActions"><button id="lock" class="primary" type="button" disabled>Lock selection</button><button type="button" id="nextExcel" disabled>+ New Excel</button></div>
+<p id="selectionNote" role="status"></p><div id="details" hidden><div id="tags"></div>
+<details><summary>Company context &amp; original JD</summary><div id="facts"></div><p id="jd"></p></details></div>
+</details>
+<section id="decision" hidden role="status"></section><div id="work"><div id="results" hidden tabindex="-1">
+<div id="excludedAlert" role="alert" hidden></div><div class="eyebrow">Analysis</div><strong id="reviewing"></strong>
+<button type="submit" form="review" formnovalidate class="primary" data-rescan>Analyze Again</button><div id="findings"></div></div><div id="profileTools"><p id="restored" role="status"></p>
+<div class="eyebrow">Profile</div>
+<div id="url"></div>
+<p>Expand authorised sections before reading.</p>
+<button type="button" class="primary" id="read" disabled>Read open profile &amp; analyse</button>
+<p id="capture" role="status">Select a role to read the visible profile, or enter evidence below.</p>
+</div><div class="pair" id="tools"><button id="edit" type="button">Edit review ↓</button><button id="research" type="button">Check employer domains ↓</button></div><details id="history"><summary>View candidate experience and skills<span id="counts"></span></summary><div id="timeline"></div></details>
+<details id="evidenceEdit"><summary>Verify experience, projects and qualifications</summary><label>Skills and work examples<textarea id="notes" maxlength="15000" rows="5" required placeholder="Enter relevant skills, responsibilities and project examples…"></textarea></label>
+<div class="pair"><label>Relevant years<input id="years" type="number" min="0" max="100" step="0.01" placeholder="Unknown"></label>
+<label>Extra months<input id="months" type="number" min="0" max="11" step="1" placeholder="0–11"></label></div><details><summary>Verify employer types and projects</summary><div id="background"></div></details><details><summary>Employer research tools</summary><section id="industry"><h3>Employer domains</h3>
+<p>Select a linked employer to read its visible industry in a new LinkedIn tab. Check the current and two most recent distinct past employers. Verify the source before using a suggested domain. The separate public lookup uses Wikipedia and Wikidata. Verify the company and the actual project before confirming a domain.</p>
+<button type="button" id="readDomains" hidden>Check linked employers in new tabs</button><div id="linkedEmployers"></div>
+<div id="employers"></div>
+<button type="button" id="lookup">Check selected names on Wikipedia &amp; Wikidata</button>
+<p id="lookupStatus" role="status"></p><div id="industryResults"></div></section></details>
+<label>Confirmed project domain<input id="domain" maxlength="150" placeholder="e.g. Payments"></label>
+<details id="manual" hidden><summary>Review responsibilities and qualifications</summary><p>Check each item against the evidence. Exclude optional or irrelevant items.</p><div id="criteria"></div></details>
+<details id="checks"><summary>Confirm explicit conflicts</summary><p>Tick only if you have direct evidence. Unmentioned skills stay under Gaps.</p>
+<div id="absent"></div><label class="tick"><input type="checkbox" id="conflict">Domain conflicts with an explicit JD requirement</label></details>
+<button type="submit" class="primary">Analyse profile</button>
+</details><div class="eyebrow">CANDIDATE DETAILS</div><button type="button" id="fillMissing">Fill missing details from LinkedIn</button><p role="status" id="fillStatus"></p><label>Candidate Name <em>Optional</em><input id="person" maxlength="120" autocomplete="off"></label>
+<label>Candidate work preference<select id="candidateMode"><option value="">Verify with candidate</option><option>Hybrid</option><option>Remote</option><option>Hybrid or Remote</option><option>Onsite</option><option>Freelance</option></select></label><label>Candidate location<input id="candidateCity" maxlength="150" placeholder="City or region"></label><label>Current working company<input id="current" maxlength="300"></label>
+<label>Most recent previous company<input id="previous" maxlength="150"></label>
+<label>Second previous company<input id="older" maxlength="150"></label>
+<label>Total experience<input id="experience" maxlength="100" placeholder="Verify dated roles"></label>
+<label class="training"><input type="checkbox" role="switch" id="training">Include internships and apprenticeships</label>
+<label>LinkedIn ID<input id="profile" readonly></label>
+<label>Status<input id="status" maxlength="70" list="stages" placeholder="Choose or enter a status"></label>
+<datalist id="stages"><option>To review</option><option>Contacted</option><option>Awaiting response</option><option>Interview scheduled</option><option>On hold</option></datalist>
+<label>Ph No.<input id="phone" type="tel" maxlength="45" autocomplete="off"></label>
+<label>Mail id<input id="mail" type="email" maxlength="254" autocomplete="off"></label>
+<p>Verify contact details before saving. Leave unknowns blank. The selected role and row number are added automatically.</p>
+<button id="manualRun" formnovalidate type="submit" data-rescan>Analyze Again</button></div></form><div id="actions" hidden><div hidden><article id="candidate"></article>
+</div><section><label>Your fit assessment<select id="fit"><option value="">Select after review</option><option>Perfect Fit</option><option>Good Fit</option><option>Average Fit</option><option>Unfit</option></select></label>
+<label class="tick"><input id="includeFit" type="checkbox" disabled>Append my assessment to Excel Status</label><p id="preview"></p></section>
+<section id="routing"><strong id="route"></strong><button id="manage">Choose another Excel file ↑</button></section><div class="pair" id="choices"><button id="add" class="primary" disabled>Accept &amp; Add to Excel</button><button id="reject">Reject</button></div><p>Accept saves a row to your account and downloads an Excel copy. Reject records the decision for this role only. Decisions are final.</p>
+</div>
+<p id="feedback" role="status"></p>
+<footer><strong id="email"></strong><small id="syncState" role="status"></small><button id="logout">Sign out</button></footer></main></div>
+<script src="sheet.js"></script><script src="panel.js" type="module"></script>
+</body></html>

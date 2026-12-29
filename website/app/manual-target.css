@@ -1,0 +1,11 @@
+.targets .manualTarget .title{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.manualTarget form{display:flex;gap:14px;align-items:end;flex-wrap:wrap;background:#f4f7ff;border:1px solid #d9e3f6;padding:18px;border-radius:14px;margin:12px 0}
+.manualTarget form label{display:grid;flex:1 1 180px;gap:6px;font-weight:600;font-size:14px;color:#253859}
+.manualTarget form input{background:white;border:1px solid #ccd7eb;padding:10px;border-radius:8px;width:100%;min-width:0}
+.manualTarget [role=alert]{color:#a1323c;flex-basis:100%}
+.manualTarget [role=status]{color:#12684a;margin-top:10px}
+.bizChoice{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.bizChoice select{border:1px solid #c8d4f6;border-radius:10px;background:#f2f6ff;color:#254298;padding:8px}
+.jdPicker{margin-bottom:18px;background:#f3f6ff;padding:14px;border-radius:12px}
+.jdPicker small{display:inline-block;margin:5px;color:#425479}
+.jdPicker [role=status]:not(:empty){margin-top:9px;overflow-wrap:anywhere}

@@ -1,0 +1,8 @@
+2.5.0
+Passed isolated database handler tests with SQLite for authentication,
+owner separation, stale revisions, cross-site writes and account round-trip.
+Chromium panel simulation used sample HTML, mock Chrome APIs and account
+transport. Covered evidence, lock changes, refresh and switching profiles,
+one rejection and acceptance for the same profile across distinct roles.
+Live logged-in Chrome extension, delivery of actual reset emails and
+external Google authentication were not tested.
